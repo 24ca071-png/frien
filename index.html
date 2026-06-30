@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Friendship Surprise Login</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#f5f5f5;
+overflow:hidden;
+}
+
+.container{
+
+width:90%;
+max-width:420px;
+
+background:pink;
+
+padding:30px;
+
+border-radius:30px;
+
+text-align:center;
+
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+animation:fadeIn 1s;
+
+}
+
+.hidden{
+display:none;
+}
+
+.login-image,
+.after-image{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+margin-bottom:20px;
+
+}
+
+input{
+
+width:100%;
+
+padding:12px;
+
+margin:10px 0;
+
+border:none;
+
+border-radius:10px;
+
+}
+
+button{
+
+width:100%;
+
+padding:12px;
+
+margin-top:15px;
+
+border:none;
+
+border-radius:25px;
+
+background:#ff3d3d;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:black;
+
+}
+
+h1{
+margin-bottom:10px;
+}
+
+p{
+
+color:#0b6aa8;
+
+line-height:1.7;
+
+}
+
+.heart{
+
+font-size:50px;
+
+animation:beat 1s infinite;
+
+}
+
+@keyframes beat{
+
+50%{
+transform:scale(1.2);
+}
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(25px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div
+class="container"
+id="loginPage">
+
+<!-- 1ST IMAGE -->
+
+<img
+src="college.jpeg"
+class="login-image"
+alt="College">
+
+<h1>
+🔐 Login
+</h1>
+
+<input
+type="text"
+id="username"
+placeholder="Enter College Name">
+
+<input
+type="password"
+id="password"
+placeholder="Enter Pass Out Year">
+
+<button onclick="login()">
+Login ❤️
+</button>
+
+</div>
+
+
+<!-- AFTER LOGIN -->
+
+<div
+class="container hidden"
+id="FriendsPage">
+
+<!-- 2ND IMAGE -->
+
+<img
+src="group.jpg"
+class="after-image"
+alt="Friends">
+
+<h1>
+🎉 HELLO FRIENDS
+</h1>
+
+<h2>
+WELCOME TO OUR MINI PROJECT ❤️
+</h2>
+
+<p>
+
+Running on zero sleep and full confidence 😂
+
+<br><br>
+
+CEO of bad decisions 😏
+
+<br><br>
+
+99% jokes, 1% seriousness 😎
+
+</p>
+
+<div class="heart">
+❤️
+</div>
+
+<button onclick="showMessage()">
+
+You Don't Click On It 🎁
+
+</button>
+
+</div>
+
+
+<audio
+id="Music1"
+loop>
+
+<source
+src="friends.mp3"
+type="audio/mpeg">
+
+</audio>
+
+
+<script>
+
+const correctName="Sankara";
+
+const correctYear="2027";
+
+function login(){
+
+let username=
+document
+.getElementById(
+"username"
+)
+.value
+.trim();
+
+let password=
+document
+.getElementById(
+"password"
+)
+.value
+.trim();
+
+if(
+username===correctName
+&&
+password===correctYear
+){
+
+document
+.getElementById(
+"loginPage"
+)
+.classList
+.add(
+"hidden"
+);
+
+document
+.getElementById(
+"FriendsPage"
+)
+.classList
+.remove(
+"hidden"
+);
+
+document
+.getElementById(
+"Music1"
+)
+.play();
+
+}
+
+else{
+
+alert(
+"Wrong College Name or Year ❌"
+);
+
+}
+
+}
+
+function showMessage(){
+
+alert(
+"Sorry Friends 😂"
+);
+
+alert(
+"This is Not Our Mini Project 😎"
+);
+
+}
+
+</script>
+
+</body>
+
+</html>
